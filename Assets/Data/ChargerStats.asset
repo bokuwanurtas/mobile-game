@@ -21,7 +21,7 @@ MonoBehaviour:
   windup: 0.7
   aimTime: 0.6
   cooldown: 1.5
-  chargeSpeed: 9
+  chargeSpeed: 15
   chargeTime: 0.8
   stunTime: 1.5
   patrolSpeed: 1.5
@@ -30,5 +30,5 @@ MonoBehaviour:
   attackRange: 1.2
   loseSightTime: 2
   projectileSpeed: 6
-  projectileLife: 3
-  aimLineLength: 6
+  projectileLife: 4
+  aimLineLength: 15

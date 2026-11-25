@@ -8,10 +8,10 @@ public class Player2D : MonoBehaviour
 
     public GameObject portal;
 
-    public PlayerStats stats;   // PlayerStats.asset
+    public PlayerStats stats;  
     private Rigidbody2D rb;
 
-    private float jumpForce;    // берётся из LevelData
+    private float jumpForce;    
     private bool onGround;
 
     private Animator anim;
@@ -28,6 +28,7 @@ public class Player2D : MonoBehaviour
     public SurvivalTimer survivalTimer;
 
     public AudioClip pickupClip;
+    public AudioClip jumpClip;
     AudioSource src;
 
     void Start()
@@ -53,7 +54,8 @@ public class Player2D : MonoBehaviour
             Destroy(other.gameObject);
             coins++;
             UpdateCoinsText();
-            src.PlayOneShot(pickupClip);
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlaySound(pickupClip);
         }
 
         
@@ -84,6 +86,9 @@ public class Player2D : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             onGround = false;
             anim.SetBool("Grounded", false);
+
+            if (AudioManager.instance != null)
+                AudioManager.instance.PlaySound(jumpClip);
         }
         
         if (survivalTimer != null && portal != null)

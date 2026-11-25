@@ -15,7 +15,7 @@ MonoBehaviour:
   levelNumber: 2
   levelName: Level 2
   sceneName: Level2
-  survivalTime: 60
+  survivalTime: 30
   jumpForce: 10
   spawnFirstDelay: 1
   spawnInterval: 2

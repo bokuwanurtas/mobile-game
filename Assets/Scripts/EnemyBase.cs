@@ -1,22 +1,21 @@
 using UnityEngine;
 
-// Общая база для врагов: глаза (дальность + угол + Raycast), поворот, красная вспышка перед атакой
 public class EnemyBase : MonoBehaviour
 {
     [Header("Vision")]
-    public EnemyStats stats;                       // ChargerStats / PatrollerStats / ShooterStats
+    public EnemyStats stats;                     
     public float eyeHeight = 0.3f;
 
     [Header("Look")]
-    public bool artFacesRight = true;              // куда смотрит спрайт по умолчанию
-    public Color telegraphColor = Color.red;       // цвет перед атакой
-    public AudioClip windupClip;                   // звук замаха
+    public bool artFacesRight = true;              
+    public Color telegraphColor = Color.red;       
+    public AudioClip windupClip;                   
 
     protected Rigidbody2D rb;
     protected SpriteRenderer sr;
     protected Transform player;
     protected Health playerHealth;
-    protected int facing = 1;                      // 1 = вправо, -1 = влево
+    protected int facing = 1;                      
 
     AudioSource src;
     Color normalColor;
@@ -37,7 +36,6 @@ public class EnemyBase : MonoBehaviour
         }
     }
 
-    // Видит ли игрока: на экране + дистанция + угол + луч (стены блокируют)
     protected bool CanSeePlayer()
     {
         if (player == null || !sr.isVisible) return false;
@@ -75,7 +73,6 @@ public class EnemyBase : MonoBehaviour
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
     }
 
-    // Красный цвет + звук = игрок видит замах
     protected void Telegraph(bool on)
     {
         sr.color = on ? telegraphColor : normalColor;
@@ -84,15 +81,15 @@ public class EnemyBase : MonoBehaviour
 
     protected void Play(AudioClip clip)
     {
-        if (src != null && clip != null) src.PlayOneShot(clip);
-    }
+    if (AudioManager.instance != null)
+        AudioManager.instance.PlaySound(clip);
+    }   
 
     protected void DamagePlayer(int dmg)
     {
         if (playerHealth != null) playerHealth.TakeDamage(dmg);
     }
 
-    // Жёлтый конус зрения (выдели врага в сцене)
     void OnDrawGizmosSelected()
     {
         if (stats == null) return;

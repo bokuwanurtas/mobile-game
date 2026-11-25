@@ -1,18 +1,34 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Слайдер громкости в меню. Повесь на Slider, в OnValueChanged выбери VolumeSlider.OnChanged
 public class VolumeSlider : MonoBehaviour
 {
     public Slider slider;
+    public bool isMusic = true;
 
     void Start()
     {
-        slider.value = SaveManager.instance.data.musicVol;
+        if (isMusic)
+        {
+            slider.SetValueWithoutNotify(
+                SaveManager.instance.data.musicVol);
+        }
+        else
+        {
+            slider.SetValueWithoutNotify(
+                SaveManager.instance.data.sfxVol);
+        }
     }
 
     public void OnChanged(float value)
     {
-        SaveManager.instance.SetMusicVolume(value);
+        if (isMusic)
+        {
+            SaveManager.instance.SetMusicVolume(value);
+        }
+        else
+        {
+            SaveManager.instance.SetSFXVolume(value);
+        }
     }
 }

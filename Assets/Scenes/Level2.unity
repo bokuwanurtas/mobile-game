@@ -311,6 +311,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1845010773634021046, guid: 2eb81a3040171054ab0761567e613cb6, type: 3}
+      propertyPath: windupClip
+      value: 
+      objectReference: {fileID: 8300000, guid: ee6db4747d8100e468162a148064938a, type: 3}
     - target: {fileID: 3838992184415234115, guid: 2eb81a3040171054ab0761567e613cb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.189668
@@ -1862,6 +1866,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2762551788913544506, guid: ec669e35f663b724cbd6ed2586e94d99, type: 3}
+      propertyPath: windupClip
+      value: 
+      objectReference: {fileID: 8300000, guid: ee6db4747d8100e468162a148064938a, type: 3}
     - target: {fileID: 3962240660778728868, guid: ec669e35f663b724cbd6ed2586e94d99, type: 3}
       propertyPath: m_Name
       value: Shooter
@@ -6497,6 +6505,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2408782145953765515, guid: 939e8144c4dcc8649a93620f736aaa65, type: 3}
+      propertyPath: windupClip
+      value: 
+      objectReference: {fileID: 8300000, guid: ee6db4747d8100e468162a148064938a, type: 3}
     - target: {fileID: 5209178002482567085, guid: 939e8144c4dcc8649a93620f736aaa65, type: 3}
       propertyPath: m_Name
       value: Patroller
@@ -9746,6 +9758,7 @@ MonoBehaviour:
   coinsText: {fileID: 1299759377}
   survivalTimer: {fileID: 1279729703}
   pickupClip: {fileID: 8300000, guid: 66005a4930e33cb46b73d223ff7d6ad0, type: 3}
+  jumpClip: {fileID: 8300000, guid: f8c41f3b638eb1b468be81af4fbf0ce0, type: 3}
 --- !u!95 &2015368656
 Animator:
   serializedVersion: 7

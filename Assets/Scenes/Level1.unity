@@ -6217,6 +6217,7 @@ MonoBehaviour:
   coinsText: {fileID: 1326540761}
   survivalTimer: {fileID: 1279729703}
   pickupClip: {fileID: 8300000, guid: 66005a4930e33cb46b73d223ff7d6ad0, type: 3}
+  jumpClip: {fileID: 8300000, guid: f8c41f3b638eb1b468be81af4fbf0ce0, type: 3}
 --- !u!95 &2015368656
 Animator:
   serializedVersion: 7

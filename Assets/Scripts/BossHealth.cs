@@ -17,11 +17,19 @@ public class BossHealth : MonoBehaviour
         hp -= damage;
         UpdateHP();
 
+
         if (hp <= 0)
         {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.PlayWin();
+            }
+
             LevelController.instance.CompleteLevel(stats.killScore);
             SceneManager.LoadScene("WinScreen");
         }
+        if (hp <= 0) return;
+
     }
     public void UpdateHP(){
         hpText.text = "Boss HP: " + hp + "/" + stats.maxHp;

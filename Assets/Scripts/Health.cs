@@ -34,7 +34,8 @@ public class Health : MonoBehaviour
 
         hp -= dmg;
         UpdateHearts();
-        src.PlayOneShot(hurtClip);
+        if (AudioManager.instance != null)
+            AudioManager.instance.PlaySound(hurtClip);
 
         StartCoroutine(Invincibility());
 
@@ -63,6 +64,19 @@ public class Health : MonoBehaviour
 
     void GameOver()
     {
+        StartCoroutine(Death());
+    }
+
+    IEnumerator Death()
+    {
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlayDeath();
+            AudioManager.instance.PlayLose();
+        }
+
+        yield return new WaitForSecondsRealtime(1.5f);
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 

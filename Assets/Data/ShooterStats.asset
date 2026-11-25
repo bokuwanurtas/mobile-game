@@ -31,4 +31,4 @@ MonoBehaviour:
   loseSightTime: 2
   projectileSpeed: 6
   projectileLife: 3
-  aimLineLength: 6
+  aimLineLength: 12

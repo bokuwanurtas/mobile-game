@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Кладётся на пустой объект в КАЖДОЙ игровой сцене (Level1, Level2, Level3_Boss).
-// В поле Level перетаскиваешь нужный LevelData. Остальные скрипты берут числа отсюда.
 public class LevelController : MonoBehaviour
 {
     public static LevelController instance;
@@ -13,16 +11,25 @@ public class LevelController : MonoBehaviour
         instance = this;
     }
 
-    void Start()
+    void Start(){
+    if (AudioManager.instance != null)
     {
-        // Новое прохождение начинается с первого уровня - очки с нуля
-        if (level.levelNumber == 1)
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Level3_Boss")
         {
-            SaveManager.instance.runScore = 0;
+            AudioManager.instance.PlayBossMusic();
+        }
+        else
+        {
+            AudioManager.instance.PlayLevelMusic();
         }
     }
 
-    // Вызывается, когда уровень пройден (выход на Level1/2, смерть босса)
+    if (level.levelNumber == 1)
+    {
+        SaveManager.instance.runScore = 0;
+    }
+    }
+
     public void CompleteLevel(int levelScore)
     {
         SaveManager saveManager = SaveManager.instance;
@@ -30,6 +37,6 @@ public class LevelController : MonoBehaviour
         saveManager.runScore = saveManager.runScore + levelScore;
         saveManager.SubmitScore(saveManager.runScore);
         saveManager.UnlockLevel(level.levelNumber + 1);
-        saveManager.Save();   // сохраняем после уровня
+        saveManager.Save();
     }
 }
