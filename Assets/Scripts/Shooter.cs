@@ -26,7 +26,7 @@ public class Shooter : MonoBehaviour
 
     void Update()
     {
-        if (fireAction.WasPressedThisFrame() && Time.time >= nextShot){
+        if (Time.timeScale > 0f && fireAction.WasPressedThisFrame() && Time.time >= nextShot){
             nextShot = Time.time + stats.shootCooldown;
 
             Quaternion rotation = sr.flipX

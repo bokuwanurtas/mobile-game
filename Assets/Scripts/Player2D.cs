@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -13,6 +14,9 @@ public class Player2D : MonoBehaviour
 
     private float jumpForce;    
     private bool onGround;
+    private bool exiting;
+    private bool falling;
+    public bool IsExiting => exiting;
 
     private Animator anim;
     private SpriteRenderer sr;
@@ -49,8 +53,10 @@ public class Player2D : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!enabled || exiting || falling) return;
         if (other.CompareTag("Coin"))
         {
+            JuicePass.Burst(JuicePass.Moment.Pickup, other.transform.position);
             Destroy(other.gameObject);
             coins++;
             UpdateCoinsText();
@@ -65,22 +71,33 @@ public class Player2D : MonoBehaviour
             {
                 Debug.Log("Collect all coins first! " + coins + " / " + coinsTotal);
             }
-            else if (!survivalTimer.TimeCompleted)
+            else if (survivalTimer != null && !survivalTimer.TimeCompleted)
             {
                 Debug.Log("Survive " + survivalTimer.goal + " seconds first!");
             }
             else
             {
-                LevelController.instance.CompleteLevel(coins * stats.coinPoints);
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+                exiting = true;
+                StartCoroutine(ExitLevel());
             }
         }
 
     }
 
+    IEnumerator ExitLevel()
+    {
+        JuicePass.Burst(JuicePass.Moment.Win, transform.position);
+        rb.linearVelocity = Vector2.zero;
+        var shooter = GetComponent<Shooter>(); if (shooter != null) shooter.enabled = false;
+        LevelController.instance.CompleteLevel(coins * stats.coinPoints);
+        yield return new WaitForSecondsRealtime(.65f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
+
     // Jump and check onGround
     void Update()
     {
+        if (exiting || falling || Time.timeScale == 0f) return;
         if (jumpAction.WasPressedThisFrame() && onGround)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
@@ -97,6 +114,7 @@ public class Player2D : MonoBehaviour
                 && !portal.activeSelf)
             {
                 portal.SetActive(true);
+                JuicePass.Burst(JuicePass.Moment.Win, portal.transform.position);
                 Debug.Log("PORTAL OPENED!");
             }
         }
@@ -105,15 +123,24 @@ public class Player2D : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.CompareTag("Ground")){
-            onGround = true;
-            anim.SetBool("Grounded", true);
+        if (!enabled || exiting || falling) return;
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            for (int i = 0; i < other.contactCount; i++)
+            {
+                ContactPoint2D contact = other.GetContact(i);
+                if (contact.normal.y < .5f) continue;
+                if (!onGround) JuicePass.Burst(JuicePass.Moment.Landing, contact.point);
+                onGround = true;
+                anim.SetBool("Grounded", true);
+                break;
+            }
         }
 
         if (other.gameObject.CompareTag("Enemy"))
         {
-            Debug.Log("Game over");
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            falling = true;
+            GetComponent<Health>().ForceDeath();
         }
     }
 
@@ -130,6 +157,8 @@ public class Player2D : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!enabled || exiting || falling) return;
+        if (rb.linearVelocity.y < -.2f) onGround = false;
         float x = moveAction.ReadValue<Vector2>().x;
 
         rb.linearVelocity = new Vector2(x * stats.speed, rb.linearVelocity.y);
@@ -152,7 +181,8 @@ public class Player2D : MonoBehaviour
     {
         if (transform.position.y < stats.fallLimitY)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            falling = true;
+            GetComponent<Health>().ForceDeath();
         }
     }
 }

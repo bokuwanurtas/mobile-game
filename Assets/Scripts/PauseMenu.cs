@@ -7,25 +7,28 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
+        JuicePass.CancelHitStop();
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
 
-        AudioManager.instance.PauseMusic();
+        if (AudioManager.instance != null) AudioManager.instance.PauseMusic();
     }
 
     public void Resume()
     {
         pausePanel.SetActive(false);
+        JuicePass.CancelHitStop();
         Time.timeScale = 1f;
 
-        AudioManager.instance.ResumeMusic();
+        if (AudioManager.instance != null) AudioManager.instance.ResumeMusic();
     }
 
     public void Restart()
     {
+        JuicePass.CancelHitStop();
         Time.timeScale = 1f;
 
-        AudioManager.instance.ResumeMusic();
+        if (AudioManager.instance != null) AudioManager.instance.ResumeMusic();
 
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name);
@@ -33,9 +36,10 @@ public class PauseMenu : MonoBehaviour
 
     public void Menu()
     {
+        JuicePass.CancelHitStop();
         Time.timeScale = 1f;
 
-        AudioManager.instance.ResumeMusic();
+        if (AudioManager.instance != null) AudioManager.instance.ResumeMusic();
 
         SceneManager.LoadScene("MainMenu");
     }

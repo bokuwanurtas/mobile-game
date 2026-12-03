@@ -17,9 +17,7 @@ public class SurvivalTimer : MonoBehaviour
     void Update()
     {
         t += Time.deltaTime;
-        if (t < goal){
-            Debug.Log(Math.Round(t));
-        }
+
         
 
         if (!won && t >= goal)

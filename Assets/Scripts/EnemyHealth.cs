@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
@@ -8,6 +7,7 @@ public class EnemyHealth : MonoBehaviour
 
     SpriteRenderer sr;
     EnemyStats stats;
+    bool dying;
 
     void Start()
     {
@@ -18,24 +18,20 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int dmg)
     {
+        if (dying) return;
         hp -= dmg;
+        JuicePass.Impact(sr, transform.position, false);
 
         if (hitClip != null)
             AudioSource.PlayClipAtPoint(hitClip, Camera.main.transform.position);
 
         if (hp <= 0)
         {
+            dying = true;
+            JuicePass.Burst(JuicePass.Moment.Death, transform.position);
             Destroy(gameObject);
             return;
         }
 
-        StartCoroutine(Blink());
-    }
-
-    IEnumerator Blink()
-    {
-        sr.enabled = false;
-        yield return new WaitForSeconds(stats.hitBlinkTime);
-        sr.enabled = true;
     }
 }
