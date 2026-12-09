@@ -3061,6 +3061,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ee96ec2b463aa543849279c98fc3195, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtons
+  playButton: {fileID: 1166684663}
 --- !u!1 &1020252465
 GameObject:
   m_ObjectHideFlags: 0

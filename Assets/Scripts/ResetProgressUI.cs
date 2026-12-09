@@ -21,6 +21,7 @@ public class ResetProgressUI : MonoBehaviour
     public void ConfirmReset()
     {
         SaveManager.instance.ResetProgress();
+        FindAnyObjectByType<MenuButtons>(FindObjectsInactive.Include)?.RefreshReward();
         confirmPanel.SetActive(false);
         levelSelectMenu.Refresh();
     }

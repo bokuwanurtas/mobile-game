@@ -91,7 +91,8 @@ public class Player2D : MonoBehaviour
         var shooter = GetComponent<Shooter>(); if (shooter != null) shooter.enabled = false;
         LevelController.instance.CompleteLevel(coins * stats.coinPoints);
         yield return new WaitForSecondsRealtime(.65f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        int nextLevel = SceneManager.GetActiveScene().buildIndex + 1;
+        ReleaseAds.BetweenLevels(() => SceneManager.LoadScene(nextLevel));
     }
 
     // Jump and check onGround

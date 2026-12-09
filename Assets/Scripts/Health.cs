@@ -32,6 +32,15 @@ public class Health : MonoBehaviour
     public void TakeDamage(int dmg)
     {
         if (invincible || dying || GetComponent<Player2D>().IsExiting) return;
+        var save = SaveManager.instance;
+        if (dmg > 0 && save.data.hasShield)
+        {
+            save.data.hasShield = false;
+            save.Save();
+            JuicePass.Burst(JuicePass.Moment.Pickup, transform.position);
+            StartCoroutine(Invincibility());
+            return;
+        }
 
         hp = Mathf.Max(0, hp - dmg);
         JuicePass.Impact(sr, transform.position, true);
