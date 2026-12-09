@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Pool;
 
 public class Shooter : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class Shooter : MonoBehaviour
 
     private PlayerInput playerInput;
     private InputAction fireAction;
+    private ObjectPool<Bullet> bullets;
 
     void Start()
     {
@@ -22,6 +24,13 @@ public class Shooter : MonoBehaviour
         src = GetComponent<AudioSource>();
         playerInput = GetComponent<PlayerInput>();
         fireAction = playerInput.actions["Fire"];
+        bullets = new ObjectPool<Bullet>(
+            () => Instantiate(bulletPrefab).GetComponent<Bullet>(),
+            actionOnRelease: bullet => bullet.gameObject.SetActive(false),
+            actionOnDestroy: bullet =>
+            {
+                if (bullet != null) Destroy(bullet.gameObject);
+            });
     }
 
     void Update()
@@ -33,11 +42,12 @@ public class Shooter : MonoBehaviour
                 ? Quaternion.Euler(0, 0, 180)
                 : Quaternion.identity;
 
-            GameObject bullet = Instantiate(bulletPrefab, transform.position, rotation);
-            bullet.GetComponent<Bullet>().stats = stats;
+            bullets.Get().Launch(bullets, stats, transform.position, rotation);
             src.PlayOneShot(shootClip);
         }
     }
+
+    void OnDestroy() => bullets?.Clear();
 }
 
 

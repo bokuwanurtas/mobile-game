@@ -1,33 +1,46 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class Bullet : MonoBehaviour
 {
-    public PlayerStats stats;   // ставит Shooter при выстреле
+    IObjectPool<Bullet> pool;
+    PlayerStats stats;
+    Rigidbody2D body;
+    float expiresAt;
 
-    void Start()
+    void Awake() => body = GetComponent<Rigidbody2D>();
+
+    public void Launch(IObjectPool<Bullet> owner, PlayerStats shot, Vector3 position, Quaternion rotation)
     {
-        GetComponent<Rigidbody2D>().linearVelocity = transform.right * stats.bulletSpeed;
-        Destroy(gameObject, stats.bulletLifetime);      // пуля сама умрёт через 3 секунды
+        pool = owner;
+        stats = shot;
+        expiresAt = Time.time + stats.bulletLifetime;
+        transform.SetPositionAndRotation(position, rotation);
+        gameObject.SetActive(true);
+        body.position = position;
+        body.rotation = rotation.eulerAngles.z;
+        body.angularVelocity = 0f;
+        body.linearVelocity = rotation * Vector3.right * stats.bulletSpeed;
     }
 
+    void Update()
+    {
+        if (Time.time >= expiresAt) ReturnToPool();
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        BossHealth boss = other.GetComponent<BossHealth>();
+        if (pool == null) return;
+        if (other.TryGetComponent(out BossHealth boss)) boss.TakeDamage(stats.bulletDamage);
+        else if (other.TryGetComponent(out EnemyHealth enemy)) enemy.TakeDamage(stats.bulletDamage);
+        else return;
+        ReturnToPool();
+    }
 
-        if (boss != null)
-        {
-            boss.TakeDamage(stats.bulletDamage);
-            Destroy(gameObject);
-            return;
-        }
-
-        EnemyHealth enemy = other.GetComponent<EnemyHealth>();
-
-        if (enemy != null)
-        {
-            enemy.TakeDamage(stats.bulletDamage);
-            Destroy(gameObject);
-        }
+    void ReturnToPool()
+    {
+        var owner = pool;
+        pool = null;
+        owner?.Release(this);
     }
 }
